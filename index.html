@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vita Dental clinic — стоматология полного цикла</title>
+<meta name="description" content="Стоматология Vita: терапия, хирургия и имплантация, протезирование, ортодонтия, детский приём. Полный прайс-лист с ценами и поиском по услугам.">
+<meta name="theme-color" content="#B02127" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141010" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vita Dental clinic">
+<meta property="og:description" content="Стоматология полного цикла: прайс-лист из 105 позиций с поиском по услугам.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath fill='%23B02127' d='M4 3c0-1.1.9-2 2-2h6.2c.9 0 1.6.6 1.9 1.4L20 33.5 25.9 2.4c.3-.8 1-1.4 1.9-1.4H34c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-8.4 34.6c-1 4.1-3.8 7.8-7.5 7.8s-6.5-3.7-7.5-7.8L4.1 3.6C4 3.4 4 3.2 4 3Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Golos+Text:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --red: #B02127;
+    --red-deep: #7C1216;
+    --red-soft: #E8C9C6;
+    --ground: #FAF7F5;
+    --surface: #FFFFFF;
+    --surface-2: #F2ECE9;
+    --ink: #17110F;
+    --ink-2: #6B5F5B;
+    --line: #E3D9D4;
+    --mark: #EFE8E4;
+    --shadow: 0 1px 2px rgba(23,17,15,.05), 0 12px 32px -18px rgba(23,17,15,.28);
+    --r: 14px;
+    --maxw: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --red: #E9564F;
+      --red-deep: #F08A82;
+      --red-soft: #4A2220;
+      --ground: #141010;
+      --surface: #1C1716;
+      --surface-2: #241E1C;
+      --ink: #F5EFED;
+      --ink-2: #A79C98;
+      --line: #322A28;
+      --mark: #1F1918;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -20px rgba(0,0,0,.7);
+    }
+  }
+  :root[data-theme="dark"] {
+    --red: #E9564F;
+    --red-deep: #F08A82;
+    --red-soft: #4A2220;
+    --ground: #141010;
+    --surface: #1C1716;
+    --surface-2: #241E1C;
+    --ink: #F5EFED;
+    --ink-2: #A79C98;
+    --line: #322A28;
+    --mark: #1F1918;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 16px 40px -20px rgba(0,0,0,.7);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Golos Text", "Segoe UI", system-ui, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { overflow-wrap: break-word; font-family: "Unbounded", "Golos Text", system-ui, sans-serif; margin: 0; text-wrap: balance; letter-spacing: -.02em; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+  .eyebrow {
+    font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--red); margin: 0;
+  }
+
+  /* ---------- header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: color-mix(in srgb, var(--ground) 88%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .bar { display: flex; align-items: center; gap: 28px; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+  .logo svg { width: 26px; height: 30px; display: block; }
+  .logo-txt { font-family: "Unbounded", sans-serif; font-weight: 600; font-size: 15px; line-height: 1.15; letter-spacing: -.01em; }
+  .logo-txt span { display: block; font-size: 10px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+  nav.main { display: flex; gap: 26px; font-size: 15px; }
+  nav.main a { text-decoration: none; color: var(--ink-2); transition: color .18s; }
+  nav.main a:hover { color: var(--red); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 1px solid transparent; border-radius: 100px; cursor: pointer;
+    font-family: inherit; font-size: 15px; font-weight: 600; text-decoration: none;
+    padding: 11px 22px; transition: transform .18s, background .18s, color .18s;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-deep); transform: translateY(-1px); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: transparent; }
+  .btn-ghost:hover { border-color: var(--red); color: var(--red); }
+  @media (max-width: 900px) { nav.main, .bar > .btn { display: none; } }
+
+  /* ---------- mobile nav ---------- */
+  .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; cursor: pointer; padding: 0; }
+  .burger span { display: block; width: 18px; height: 2px; margin: 3px auto; background: var(--ink); border-radius: 2px; transition: transform .2s, opacity .2s; }
+  .burger[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .burger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+  .mobnav { display: none; flex-direction: column; gap: 4px; padding: 12px 18px 20px; border-top: 1px solid var(--line); background: var(--ground); }
+  .mobnav a { text-decoration: none; padding: 12px 4px; font-size: 17px; border-bottom: 1px solid var(--line); }
+  .mobnav a.btn { border-bottom: none; margin-top: 12px; padding: 14px 22px; }
+  @media (max-width: 900px) {
+    .burger { display: block; }
+    .mobnav:not([hidden]) { display: flex; }
+  }
+
+  /* ---------- sticky mobile dock ---------- */
+  .dock { display: none; }
+  @media (max-width: 720px) {
+    .dock {
+      display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: color-mix(in srgb, var(--ground) 92%, transparent);
+      backdrop-filter: blur(12px); border-top: 1px solid var(--line);
+    }
+    .dock .btn { flex: 1; padding: 13px 12px; }
+    body { padding-bottom: 76px; }
+  }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; padding: clamp(36px, 5vw, 72px) 0 clamp(40px, 5vw, 64px); }
+  .hero .mark {
+    position: absolute; right: -4%; top: -10%; width: clamp(220px, 34vw, 420px);
+    pointer-events: none; z-index: 0; opacity: .8;
+  }
+  .hero .mark path { fill: var(--mark); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(28px, 2.6vw + 16px, 54px); font-weight: 700; line-height: 1.08; margin: 14px 0 0; max-width: 17ch; overflow-wrap: break-word; }
+  .hero h1 em { font-style: normal; color: var(--red); }
+  .hero .lead { max-width: 52ch; margin-top: 18px; color: var(--ink-2); font-size: clamp(15px, .4vw + 14px, 18px); }
+  .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; margin-top: clamp(32px, 4vw, 52px); background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .fact { background: var(--surface); padding: 22px 24px; }
+  .fact b { display: block; font-family: "Unbounded", sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .fact span { color: var(--ink-2); font-size: 15px; }
+  @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } }
+
+  /* ---------- sections ---------- */
+  section { padding: clamp(44px, 6vw, 84px) 0; scroll-margin-top: 76px; }
+  .sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 24px; margin-bottom: 36px; }
+  .sec-head h2 { font-size: clamp(23px, 1.4vw + 14px, 34px); font-weight: 600; }
+  .sec-head p { color: var(--ink-2); max-width: 40ch; font-size: 16px; }
+
+  /* directions */
+  .dirs { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  @media (max-width: 1024px) { .dirs { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 700px) { .dirs { grid-template-columns: 1fr; } }
+  .dir {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 26px 24px 24px; text-decoration: none; display: block;
+    transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .dir:hover { border-color: var(--red); transform: translateY(-3px); box-shadow: var(--shadow); }
+  .dir h3 { font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  .dir p { color: var(--ink-2); font-size: 15px; }
+  .dir .from { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--red); font-variant-numeric: tabular-nums; }
+  .dir svg { width: 30px; height: 30px; color: var(--red); margin-bottom: 14px; display: block; }
+
+  /* price */
+  #price { background: var(--surface-2); }
+  .price-tools { position: sticky; top: 68px; z-index: 20; background: var(--surface-2); padding: 12px 0 16px; margin-bottom: 8px; }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .tab {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+    border-radius: 100px; padding: 9px 16px; font: inherit; font-size: 14px; font-weight: 500;
+    cursor: pointer; white-space: nowrap; transition: all .16s;
+  }
+  .tab:hover { color: var(--red); border-color: var(--red-soft); }
+  .tab[aria-selected="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+  .search { margin-top: 12px; position: relative; }
+  .search input {
+    width: 100%; padding: 13px 16px 13px 44px; font: inherit; font-size: 16px;
+    background: var(--surface); color: var(--ink);
+    border: 1px solid var(--line); border-radius: 100px;
+  }
+  .search input::placeholder { color: var(--ink-2); }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--ink-2); }
+
+  .cat { margin-bottom: 20px; scroll-margin-top: 190px; background: var(--surface);
+         border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+  .cat > summary {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; cursor: pointer;
+    list-style: none; padding: 18px 20px; user-select: none;
+  }
+  .cat > summary::-webkit-details-marker { display: none; }
+  .cat > summary:hover .cat-name { color: var(--red); }
+  .cat .cat-name {
+    min-width: 0; flex: 1 1 auto;
+    font-family: "Unbounded", sans-serif; font-size: 19px; font-weight: 600;
+    color: var(--red); letter-spacing: -.02em; transition: color .18s;
+  }
+  .cat .cat-meta { margin-left: auto; font-size: 14px; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .cat .chev { width: 20px; height: 20px; color: var(--ink-2); flex: 0 0 auto; transition: transform .2s; }
+  .cat[open] .chev { transform: rotate(180deg); }
+  .cat > .grp { padding: 0 20px; }
+  .cat > .grp:first-of-type { border-top: 1px solid var(--line); padding-top: 18px; }
+  .cat > .grp:last-of-type { padding-bottom: 20px; }
+
+  /* на десктопе разделы всегда раскрыты, стрелка и счётчик не нужны */
+  @media (min-width: 900px) {
+    .cat > summary { cursor: default; padding-bottom: 14px; }
+    .cat > summary .chev { display: none; }
+    .cat .cat-name { font-size: 22px; }
+  }
+  .grp { margin-bottom: 22px; }
+  .grp h4 {
+    font-family: "Golos Text", sans-serif; font-size: 13px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: .1em; color: var(--ink-2); margin: 0 0 10px;
+  }
+  .row { display: flex; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .row .nm { flex: 1 1 auto; min-width: 0; }
+  .row:last-child { border-bottom: none; }
+  .row .nm { font-size: 16px; }
+  .row .dots { flex: 1; border-bottom: 1px dotted var(--line); transform: translateY(-4px); min-width: 20px; }
+  .row .pr { flex: 0 0 auto; margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 16px; }
+  .row mark { background: var(--red-soft); color: inherit; border-radius: 3px; padding: 0 2px; }
+  .note { color: var(--ink-2); font-size: 14px; margin-top: 10px; }
+  .empty { color: var(--ink-2); padding: 30px 0; }
+  .price-foot { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); padding-top: 18px; }
+
+  /* record */
+  .record { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .record { grid-template-columns: minmax(0,1fr); gap: 32px; } }
+  .steps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: s; }
+  .steps li { display: flex; gap: 14px; align-items: flex-start; counter-increment: s; }
+  .steps li::before {
+    content: counter(s); flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--red); color: #fff; font-size: 13px; font-weight: 700;
+    display: grid; place-items: center; margin-top: 2px;
+  }
+  .steps b { display: block; font-weight: 600; }
+  .steps span { color: var(--ink-2); font-size: 15px; }
+  form.card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r);
+    padding: 28px; display: grid; gap: 14px; box-shadow: var(--shadow);
+  }
+  form.card label { min-width: 0; font-size: 13px; font-weight: 600; color: var(--ink-2); display: grid; gap: 6px; }
+  form.card input, form.card select, form.card textarea {
+    font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--ground); color: var(--ink);
+    width: 100%; min-width: 0; max-width: 100%;
+  }
+  form.card textarea { resize: vertical; min-height: 84px; }
+  form.card .hint { font-size: 13px; color: var(--ink-2); font-weight: 400; }
+  #formMsg { display: none; font-size: 14px; color: var(--red); font-weight: 600; }
+
+  /* contacts */
+  .contacts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+  @media (max-width: 760px) { .contacts { grid-template-columns: 1fr; } }
+  .cc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 24px; }
+  .cc b { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-2); margin-bottom: 8px; }
+  .cc p { font-size: 18px; font-weight: 500; }
+  .cc small { color: var(--ink-2); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0; color: var(--ink-2); font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation: none !important; scroll-behavior: auto !important; }
+  }
+  html { scroll-behavior: smooth; }
+
+  /* ================= RESPONSIVE ================= */
+  html { -webkit-text-size-adjust: 100%; }
+  img, svg { max-width: 100%; }
+
+  /* --- узкие ноутбуки --- */
+  @media (max-width: 1024px) {
+    .record { gap: 32px; }
+    .sec-head p { max-width: 34ch; }
+  }
+
+  /* --- планшеты --- */
+  @media (max-width: 900px) {
+    .price-tools { top: 68px; }
+    .cat { scroll-margin-top: 150px; }
+    .hero .mark { right: -8%; opacity: .65; }
+    .fact { padding: 18px 20px; }
+    body { font-size: 16px; }
+  }
+
+  /* --- телефоны --- */
+  @media (max-width: 700px) {
+    .hero .mark { width: 240px; right: -6%; top: -4%; opacity: .55; }
+    .hero h1 { max-width: none; }
+    .hero .cta .btn-ghost { display: none; }     /* дублируется нижней панелью */
+    .hero .cta .btn { flex: 1 1 100%; padding: 14px 22px; }
+    .sec-head { margin-bottom: 20px; gap: 8px; }
+    .sec-head p { font-size: 15px; max-width: none; }
+    .fact { padding: 16px 18px; }
+    .fact b { font-size: 14px; margin-bottom: 2px; }
+    .fact span { font-size: 14px; }
+    form.card { padding: 20px; }
+    .steps li { gap: 12px; }
+    .cc { padding: 18px; }
+
+    /* прайс: аккордеон вместо вкладок */
+    .tabs { display: none; }
+    .price-tools { padding: 10px 0 12px; }
+    .search { margin-top: 0; }
+    .cat { scroll-margin-top: 140px; margin-bottom: 12px; }
+    .cat > summary { padding: 14px 16px; gap: 2px 10px; }
+    .cat > summary .cat-name { font-size: 15px; flex: 1 1 100%; order: 1; line-height: 1.3; }
+    .cat > summary .cat-meta { order: 2; margin-left: 0; font-size: 13px; }
+    .cat > summary .chev { order: 3; margin-left: auto; }
+    .cat > .grp { padding: 0 16px; }
+    .cat > .grp:last-of-type { padding-bottom: 14px; }
+    .grp h4 { font-size: 12px; }
+    .row { padding: 10px 0; gap: 10px; }
+    .row .nm { font-size: 15px; }
+    .row .pr { font-size: 15px; }
+    .row .dots { display: none; }
+    .price-foot { font-size: 13px; }
+
+    /* направления: компактный список */
+    .dirs { gap: 10px; }
+    .dir { display: grid; grid-template-columns: 30px 1fr auto; align-items: center;
+           column-gap: 12px; padding: 15px 16px; }
+    .dir svg { width: 22px; height: 22px; margin: 0; }
+    .dir h3 { font-size: 15px; margin: 0; }
+    .dir p { display: none; }
+    .dir .from { margin: 0; font-size: 13px; white-space: nowrap; }
+  }
+
+  @media (max-width: 400px) {
+    .dock .btn { font-size: 14px; padding: 12px 8px; }
+    .logo-txt { font-size: 14px; }
+    .cat > summary { padding: 13px 14px; }
+    .cat > .grp { padding: 0 14px; }
+    .foot { flex-direction: column; align-items: flex-start; gap: 8px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M4 3c0-1.1.9-2 2-2h6.2c.9 0 1.6.6 1.9 1.4L20 33.5 25.9 2.4c.3-.8 1-1.4 1.9-1.4H34c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-8.4 34.6c-1 4.1-3.8 7.8-7.5 7.8s-6.5-3.7-7.5-7.8L4.1 3.6C4 3.4 4 3.2 4 3Z" fill="currentColor" style="color:var(--red)"/></svg>
+      <span class="logo-txt">Vita<span>Dental clinic</span></span>
+    </a>
+    <nav class="main">
+      <a href="#dirs">Направления</a>
+      <a href="#price">Прайс-лист</a>
+      <a href="#record">Как записаться</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="btn btn-primary" href="#record">Записаться</a>
+    <button class="burger" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="mobnav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobnav" id="mobnav" hidden>
+    <a href="#dirs">Направления</a>
+    <a href="#price">Прайс-лист</a>
+    <a href="#record">Как записаться</a>
+    <a href="#contacts">Контакты</a>
+    <a class="btn btn-primary" href="#record">Записаться на приём</a>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <svg class="mark" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 3c0-1.1.9-2 2-2h6.2c.9 0 1.6.6 1.9 1.4L20 33.5 25.9 2.4c.3-.8 1-1.4 1.9-1.4H34c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-8.4 34.6c-1 4.1-3.8 7.8-7.5 7.8s-6.5-3.7-7.5-7.8L4.1 3.6C4 3.4 4 3.2 4 3Z" fill="currentColor"/></svg>
+    <div class="wrap">
+      <p class="eyebrow">Стоматология полного цикла</p>
+      <h1>Стоимость известна<br><em>до того</em>, как вы сядете в кресло</h1>
+      <p class="lead">Шесть направлений приёма: от пломбы до имплантации и элайнеров. Весь прайс — 105 позиций — открыт прямо на этой странице, с поиском по названию услуги.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#record">Записаться на приём</a>
+        <a class="btn btn-ghost" href="#price">Смотреть прайс-лист</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>105 позиций с ценами</b><span>Прикиньте смету сами — до того, как звонить в клинику.</span></div>
+        <div class="fact"><b>Смежные врачи в одном месте</b><span>Хирург, ортопед и ортодонт согласуют этапы между собой, а не через вас.</span></div>
+        <div class="fact"><b>Смета на руки</b><span>После осмотра выдаём порядок этапов и сумму по позициям прайса.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="dirs">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Направления</p>
+          <h2>Шесть направлений приёма</h2>
+        </div>
+        <p>Нажмите на направление, чтобы перейти к его разделу в прайс-листе.</p>
+      </div>
+      <div class="dirs" id="dirsGrid"></div>
+    </div>
+  </section>
+
+  <section id="price">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Стоимость</p>
+          <h2>Прайс-лист</h2>
+        </div>
+        <p>Цены в рублях. Актуальную стоимость по вашему случаю врач подтверждает на консультации.</p>
+      </div>
+
+      <div class="price-tools">
+        <div class="tabs" role="tablist" id="tabs"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Найти услугу: имплант, кариес…" aria-label="Поиск по прайс-листу">
+        </div>
+      </div>
+
+      <div id="priceBody"></div>
+      <p class="price-foot">Прайс-лист носит справочный характер и не является публичной офертой. Окончательная стоимость зависит от клинической картины и объёма работ.</p>
+    </div>
+  </section>
+
+  <section id="record">
+    <div class="wrap record">
+      <div class="reveal">
+        <p class="eyebrow">Приём</p>
+        <h2>Как проходит первый визит</h2>
+        <ol class="steps">
+          <li><div><b>Заявка</b><span>Оставляете номер, администратор перезванивает и подбирает окно в расписании.</span></div></li>
+          <li><div><b>Осмотр</b><span>Врач смотрит зубы и дёсны, при необходимости делает прицельный снимок.</span></div></li>
+          <li><div><b>План и смета</b><span>Разбираем этапы по порядку и считаем сумму по строкам прайса.</span></div></li>
+          <li><div><b>Лечение</b><span>Идём по согласованному плану. Если по ходу что-то меняется — сначала спрашиваем вас.</span></div></li>
+        </ol>
+      </div>
+      <form class="card" id="rec" novalidate>
+        <h3 style="font-size:20px;font-weight:600">Запись на приём</h3>
+        <label>Имя
+          <input name="name" type="text" placeholder="Как к вам обращаться" required>
+        </label>
+        <label>Телефон
+          <input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required>
+        </label>
+        <label>Направление
+          <select name="dir" id="recDir"></select>
+        </label>
+        <label>Комментарий
+          <textarea name="comment" placeholder="Что беспокоит, удобное время"></textarea>
+        </label>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        <span class="hint">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</span>
+        <span id="formMsg"></span>
+      </form>
+    </div>
+  </section>
+
+  <section id="contacts">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Контакты</p>
+          <h2>Как нас найти</h2>
+        </div>
+        <p>Данные ниже — заглушки макета: подставьте телефон, адрес и график клиники.</p>
+      </div>
+      <div class="contacts">
+        <div class="cc"><b>Телефон</b><p>+7 (___) ___-__-__</p><small>Ежедневно, приём звонков с 9:00</small></div>
+        <div class="cc"><b>Адрес</b><p>г. ______, ул. ______, д. __</p><small>Первый этаж, отдельный вход</small></div>
+        <div class="cc"><b>График</b><p>Пн–Сб, 9:00 — 21:00</p><small>Воскресенье — по записи</small></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="dock">
+  <a class="btn btn-ghost" href="#price">Прайс-лист</a>
+  <a class="btn btn-primary" href="#record">Записаться</a>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <span>Vita Dental clinic — макет сайта</span>
+    <span>Лицензия № ______ · ООО «______»</span>
+  </div>
+</footer>
+
+<script>
+const DIRS = [
+  { id: 'terapiya', title: 'Терапевтическая стоматология', desc: 'Кариес, эндодонтия, реставрация, профгигиена и отбеливание.', from: 100,
+    icon: '<path d="M12 5c-2-2-6-2-7.5.5C3 8 4 13 5.5 17c1 2.5 2 3.5 3 3s1-2.5 3.5-2.5 2.5 2 3.5 2.5 2-.5 3-3C20 13 21 8 19.5 5.5 18 3 14 3 12 5Z"/>' },
+  { id: 'hirurgiya', title: 'Хирургия и имплантация', desc: 'Удаление, синус-лифтинг, костная пластика, установка имплантов.', from: 800,
+    icon: '<path d="M12 3v6m0 0-3 3v6a3 3 0 0 0 6 0v-6l-3-3Zm-4-6h8"/>' },
+  { id: 'ortoped', title: 'Ортопедическая стоматология', desc: 'Съёмные и условно-съёмные протезы, виниры, починка и перебазировка.', from: 2000,
+    icon: '<path d="M4 8h16v5a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7V8Zm4 0V6a4 4 0 0 1 8 0v2"/>' },
+  { id: 'ortodontiya', title: 'Ортодонтия', desc: 'Брекет-системы, элайнеры, детские аппараты и ретенция.', from: 500,
+    icon: '<path d="M3 9h18M3 15h18M8 5v14M16 5v14"/>' },
+  { id: 'detskaya', title: 'Детская стоматология', desc: 'Адаптация, герметизация фиссур, лечение и удаление молочных зубов.', from: 500,
+    icon: '<path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-3.5-10h.01M15.5 11h.01M8.5 15c1 1.2 2 1.8 3.5 1.8s2.5-.6 3.5-1.8"/>' },
+  { id: 'dop', title: 'Диагностика и дополнительно', desc: 'Анестезия, коффердам, прицельный снимок, медицинский пакет.', from: 500,
+    icon: '<path d="M4 4h16v16H4zM9 9h6M9 13h6M9 17h3"/>' }
+];
+
+const PRICE = [
+  { id: 'terapiya', title: 'Терапевтическая стоматология', groups: [
+    { title: 'Лечение кариеса', items: [
+      ['Поверхностный кариес', 3500], ['Средний кариес', 4500], ['Глубокий кариес', 5500],
+      ['Восстановление коронковой части зуба под коронку', 4500], ['Художественная реставрация зуба', 6000] ] },
+    { title: 'Эндодонтическое лечение зуба', items: [
+      ['Лечение одноканального зуба', 5000], ['Лечение двухканального зуба', 6000],
+      ['Лечение трехканального зуба', 7000], ['Лечение четырехканального зуба', 8000] ] },
+    { title: 'Распломбировка корневых каналов', items: [
+      ['Одноканального зуба', 1000], ['Двухканального зуба', 2000], ['Трехканального зуба', 3000], ['Четырехканального зуба', 4000],
+      ['Извлечение из корневого канала анкерного штифта', 1000],
+      ['Извлечение или обход ранее сломанного инструмента в корневом канале', 2000],
+      ['Установка стекловолоконного штифта', 1000],
+      ['Применение препарата МТА (закрытие перфорации или верхушки канала зуба)', 500] ] },
+    { title: 'Профессиональная гигиена', items: [
+      ['Ультразвуковая чистка зубов', 2500], ['Снятие налета при помощи AirFlow', 3500],
+      ['Полировка зубов пастой', 500], ['Глубокое фторирование Эмаль-ликвидом (1 зуб)', 100],
+      ['Профессиональное отбеливание', 6000] ] },
+    { title: 'Дополнительно', items: [ ['Снятие острой боли', 2000] ] }
+  ]},
+  { id: 'hirurgiya', title: 'Хирургическая стоматология', groups: [
+    { title: 'Удаление зубов и имплантов', items: [
+      ['Удаление ретинированного зуба I степени сложности', 6000],
+      ['Удаление ретинированного зуба II степени сложности', 7000],
+      ['Удаление простое', 2000], ['Удаление средней сложности', 3500],
+      ['Удаление зуба сложное с разъединением корней', 4500], ['Удаление зуба мудрости', 5000],
+      ['Удаление импланта простое', 2000], ['Удаление импланта сложное', 5000] ] },
+    { title: 'Хирургические вмешательства', items: [
+      ['Осмотр и консультация стоматолога-хирурга', 1000],
+      ['Перикоронит (иссечение капюшона над зубом)', 1500],
+      ['Лечение альвеолита, кюретаж лунки', 1500],
+      ['Вскрытие гнойного абсцесса, дренирование', 1500],
+      ['Резекция верхушки корня', 7000],
+      ['Хирургическое удлинение коронковой части зуба', 1000],
+      ['Синус-лифтинг (открытый)', 10000], ['Синус-лифтинг (закрытый)', 5000],
+      ['НКР в области одного зуба', 5000], ['Установка ФДМ', 2000],
+      ['Лоскутная операция при заборе трансплантата с нёба', 8000],
+      ['Лоскутная операция при заборе трансплантата с бугра верхней челюсти', 5000] ] },
+    { title: 'Имплантация', items: [
+      ['Straumann (Швейцария) + формирователь десны', 45000],
+      ['ROOTT (Швейцария) + формирователь десны', 25000],
+      ['Osstem (Южная Корея) + формирователь десны', 25000],
+      ['SNUCON (Южная Корея) + формирователь десны', 25000],
+      ['Мини-имплант ортодонтический', 7000], ['Мультиюнит + колпачок', 8000] ] },
+    { title: 'Костная пластика и дополнительные материалы', items: [
+      ['Коллагеновая мембрана 20×20', 9000], ['Коллагеновая мембрана 30×30', 15000],
+      ['Костный материал Cerabone (0,5 г)', 9000], ['Костный материал Bio-Oss (0,5 г)', 12000],
+      ['Титановая сетка', 8000], ['Костная ловушка', 4000], ['PRP-повязка', 1000],
+      ['Плазмолифтинг', 2000], ['Шовный материал', 800], ['Калапол', 800] ] }
+  ]},
+  { id: 'ortoped', title: 'Ортопедическая стоматология', groups: [
+    { title: 'Съемные протезы', items: [
+      ['Съемный протез (бабочка)', 5000], ['Съемный пластиночный протез', 18000],
+      ['Бюгельный протез', 25000], ['Бюгельный протез на замковом креплении', 35000],
+      ['Протез на балке (на 4-х имплантах)', 120000], ['Условно-съемный протез на 5-ти имплантах', 150000] ] },
+    { title: 'Виниры', items: [ ['Виниры керамические', 20000], ['Виниры на рефракторе', 25000] ] },
+    { title: 'Перебазировка', items: [
+      ['Перебазировка съёмного протеза клиническая', 3000],
+      ['Перебазировка съёмного протеза лабораторная', 4000] ] },
+    { title: 'Починка протеза', items: [ ['Починка протеза', 2000], ['Приварка кламмера', 2500] ] }
+  ]},
+  { id: 'ortodontiya', title: 'Ортодонтия', groups: [
+    { title: 'Диагностика', items: [
+      ['Консультация ортодонта', 500], ['Диагностика (слепки, фото)', 2000],
+      ['Слепки', 1000, 'от 1 000 до 2 000 ₽'] ] },
+    { title: 'Брекет-системы', items: [
+      ['Damon (1 челюсть)', 50000], ['H4 (1 челюсть)', 55000],
+      ['Biomim (частичная лигатурная система)', 35000, 'от 35 000 до 40 000 ₽'] ] },
+    { title: 'Обслуживание брекет-систем', items: [
+      ['Активация (смена дуг)', 2500], ['Замена брекета', 1500], ['Повторная фиксация брекета', 1000] ] },
+    { title: 'Дополнительные элементы', items: [
+      ['Ортодонтическая кнопка', 1000], ['Фиксация дуги', 500], ['Эластики', 500], ['Ортодонтическая пружина', 500] ] },
+    { title: 'Завершение лечения', items: [
+      ['Снятие брекет-системы', 5000], ['Фиксация ретейнера', 3000], ['Ретенционная капа', 3000] ] },
+    { title: 'Детская ортодонтия', items: [
+      ['Аппарат Марко Росса', 25000], ['Ортодонтическая пластинка', 14000], ['Починка аппарата', 1000] ] },
+    { title: 'Элайнеры', note: 'Стоимость лечения на элайнерах зависит от сложности клинического случая и количества кап.',
+      items: [ ['Лечение на элайнерах', 50000, 'от 50 000 до 250 000 ₽'] ] }
+  ]},
+  { id: 'detskaya', title: 'Детская стоматология', groups: [
+    { title: '', items: [
+      ['Адаптация', 500], ['Герметизация фиссур', 1500], ['Детская профессиональная гигиена', 2000],
+      ['Кариес молочного зуба (поверхностный)', 2500], ['Кариес молочного зуба (средний)', 3000],
+      ['Лечение обратимого пульпита молочного зуба (+пломба)', 5000],
+      ['Лечение необратимого пульпита (+пломба)', 5500],
+      ['Металлическая коронка на молочный зуб', 500],
+      ['Простое удаление молочного зуба', 1000], ['Сложное удаление молочного зуба', 1500] ] }
+  ]},
+  { id: 'dop', title: 'Дополнительно', groups: [
+    { title: '', items: [
+      ['Коффердам', 500], ['Анестезия', 500], ['Мед пакет', 500], ['Прицельный рентген снимок', 500] ] }
+  ]}
+];
+
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+const hl = (s, q) => {
+  const t = esc(s);
+  if (!q) return t;
+  const i = t.toLowerCase().indexOf(q);
+  return i < 0 ? t : t.slice(0, i) + '<mark>' + t.slice(i, i + q.length) + '</mark>' + t.slice(i + q.length);
+};
+
+// directions
+document.getElementById('dirsGrid').innerHTML = DIRS.map(d => `
+  <a class="dir reveal" href="#cat-${d.id}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d.icon}</svg>
+    <h3>${d.title}</h3><p>${d.desc}</p>
+    <span class="from">от ${rub(d.from)}</span>
+  </a>`).join('');
+
+// record form select
+document.getElementById('recDir').innerHTML = ['Не знаю, нужна консультация', ...DIRS.map(d => d.title)]
+  .map(t => `<option>${t}</option>`).join('');
+
+// tabs
+const tabs = document.getElementById('tabs');
+tabs.innerHTML = [['all', 'Все услуги'], ...PRICE.map(c => [c.id, c.title])]
+  .map(([id, t], i) => `<button class="tab" role="tab" data-cat="${id}" aria-selected="${i === 0}">${t}</button>`).join('');
+
+const body = document.getElementById('priceBody');
+const q = document.getElementById('q');
+let active = 'all';
+
+const plural = n => {
+  const t = n % 100, o = n % 10;
+  if (t > 10 && t < 20) return 'услуг';
+  if (o === 1) return 'услуга';
+  if (o > 1 && o < 5) return 'услуги';
+  return 'услуг';
+};
+const desktop = matchMedia('(min-width: 900px)');
+
+function render() {
+  const term = q.value.trim().toLowerCase();
+  const cats = PRICE.filter(c => active === 'all' || c.id === active);
+  const openAll = desktop.matches || !!term;
+  let html = '';
+  let idx = 0;
+  for (const c of cats) {
+    const groups = c.groups.map(g => ({
+      ...g, items: g.items.filter(it => !term || it[0].toLowerCase().includes(term))
+    })).filter(g => g.items.length);
+    if (!groups.length) continue;
+    const count = groups.reduce((n, g) => n + g.items.length, 0);
+    const min = Math.min(...groups.flatMap(g => g.items.map(it => it[1])));
+    const open = openAll || idx === 0 ? ' open' : '';
+    idx++;
+    html += `<details class="cat" id="cat-${c.id}"${open}>
+      <summary>
+        <span class="cat-name">${c.title}</span>
+        <span class="cat-meta">${count} ${plural(count)} · от ${rub(min)}</span>
+        <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>` + groups.map(g => `
+      <div class="grp">${g.title ? `<h4>${g.title}</h4>` : ''}
+        ${g.items.map(it => `<div class="row">
+            <span class="nm">${hl(it[0], term)}</span><span class="dots"></span>
+            <span class="pr">${it[2] || rub(it[1])}</span>
+          </div>`).join('')}
+        ${g.note ? `<p class="note">${g.note}</p>` : ''}
+      </div>`).join('') + '</details>';
+  }
+  body.innerHTML = html || `<p class="empty">Ничего не нашли по запросу «${esc(q.value.trim())}». Позвоните нам — подскажем, как называется услуга.</p>`;
+}
+
+desktop.addEventListener('change', render);
+
+tabs.addEventListener('click', e => {
+  const b = e.target.closest('.tab');
+  if (!b) return;
+  active = b.dataset.cat;
+  [...tabs.children].forEach(t => t.setAttribute('aria-selected', t === b));
+  render();
+});
+q.addEventListener('input', () => {
+  if (q.value.trim() && active !== 'all') {
+    active = 'all';
+    [...tabs.children].forEach((t, i) => t.setAttribute('aria-selected', i === 0));
+  }
+  render();
+});
+render();
+
+// на десктопе разделы прайса не сворачиваются
+body.addEventListener('click', e => {
+  if (desktop.matches && e.target.closest('summary')) e.preventDefault();
+});
+
+// переход из карточки направления: сбросить фильтр и раскрыть нужный раздел
+document.getElementById('dirsGrid').addEventListener('click', e => {
+  const link = e.target.closest('a');
+  if (!link) return;
+  if (active !== 'all' || q.value) {
+    active = 'all'; q.value = '';
+    [...tabs.children].forEach((t, i) => t.setAttribute('aria-selected', i === 0));
+    render();
+  }
+  const target = document.querySelector(link.getAttribute('href'));
+  if (target) target.open = true;
+});
+
+// mobile menu
+const burger = document.getElementById('burger');
+const mobnav = document.getElementById('mobnav');
+burger.addEventListener('click', () => {
+  const open = burger.getAttribute('aria-expanded') === 'true';
+  burger.setAttribute('aria-expanded', String(!open));
+  mobnav.hidden = open;
+});
+mobnav.addEventListener('click', e => {
+  if (e.target.closest('a')) { burger.setAttribute('aria-expanded', 'false'); mobnav.hidden = true; }
+});
+
+// mockup form
+document.getElementById('rec').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = document.getElementById('formMsg');
+  m.textContent = 'Это макет — заявка не отправляется. Подключите форму к CRM или почте.';
+  m.style.display = 'block';
+});
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { rootMargin: '-40px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
