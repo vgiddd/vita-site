@@ -1,11 +1,44 @@
 // Сборка сайта: node build.mjs
 // Контент лежит в src/content.mjs и src/prices.mjs, стили — в assets/.
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { CLINIC, NAV, SERVICES, ABOUT } from './src/content.mjs';
-import { PRICE } from './src/prices.mjs';
+import { writeFileSync, mkdirSync, cpSync } from 'node:fs';
+import { CLINIC, NAV, SERVICES as FULL_SERVICES, ABOUT as FULL_ABOUT } from './src/content.mjs';
+import { PRICE as FULL_PRICE } from './src/prices.mjs';
 
-const SITE = 'https://vgiddd.github.io/vita-site';
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+// BLANK=1 node build.mjs — собирает пустой каркас в папку demo/ для заполнения заказчиком
+const BLANK = process.env.BLANK === '1';
+const OUT = BLANK ? 'demo/' : '';
+const SITE = 'https://vgiddd.github.io/vita-site' + (BLANK ? '/demo' : '');
+
+const blankPrice = () => FULL_PRICE.map(c => ({
+  ...c,
+  groups: c.groups.map((g, gi) => ({
+    title: g.title ? `Группа услуг ${gi + 1}` : '',
+    items: g.items.map((_, i) => [`Название услуги ${i + 1}`, 0]),
+  })),
+}));
+
+const blankServices = () => FULL_SERVICES.map(s => ({
+  ...s,
+  lead: 'Короткое описание направления: с чем к вам приходят и что вы делаете. Два-три предложения.',
+  from: 0,
+  blocks: s.blocks.map((b, bi) => ({
+    h: `Заголовок блока ${bi + 1}`,
+    items: b.items.map((_, i) => [`Название услуги ${i + 1}`, 'Описание: что входит, как проходит, сколько занимает по времени.']),
+  })),
+  faq: s.faq.map((_, i) => [`Вопрос пациента ${i + 1}`, 'Ответ врача — два-три предложения простым языком.']),
+}));
+
+const blankAbout = () => ({
+  facts: [1, 2, 3].map(i => [`Преимущество ${i}`, 'Одно предложение о том, чем клиника отличается.']),
+  steps: FULL_ABOUT.steps.map((_, i) => [`Этап ${i + 1}`, 'Что происходит на этом этапе визита.']),
+});
+
+const PRICE = BLANK ? blankPrice() : FULL_PRICE;
+const SERVICES = BLANK ? blankServices() : FULL_SERVICES;
+const ABOUT = BLANK ? blankAbout() : FULL_ABOUT;
+
+const rub = n => (n ? n.toLocaleString('ru-RU') + ' ₽' : '— ₽');
+const B = (full, blank) => (BLANK ? blank : full);
 
 const LOGO = `<svg viewBox="0 0 40 46" aria-hidden="true"><path d="M4 3c0-1.1.9-2 2-2h6.2c.9 0 1.6.6 1.9 1.4L20 33.5 25.9 2.4c.3-.8 1-1.4 1.9-1.4H34c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-8.4 34.6c-1 4.1-3.8 7.8-7.5 7.8s-6.5-3.7-7.5-7.8L4.1 3.6C4 3.4 4 3.2 4 3Z" fill="currentColor" style="color:var(--red)"/></svg>`;
 
@@ -33,7 +66,10 @@ ${jsonld.map(o => `<script type="application/ld+json">${JSON.stringify(o)}</scri
 </head>
 <body>`;
 
+const banner = BLANK ? `<div class="tpl-note">Шаблон сайта. Тексты, цены и фотографии заполняются вашими данными — структура и вёрстка уже готовы.</div>` : '';
+
 const header = base => `
+${banner}
 <header>
   <div class="wrap bar">
     <a class="logo" href="${base}index.html">
@@ -133,8 +169,8 @@ function pageIndex() {
     <svg class="mark" viewBox="0 0 40 46" aria-hidden="true"><path d="M4 3c0-1.1.9-2 2-2h6.2c.9 0 1.6.6 1.9 1.4L20 33.5 25.9 2.4c.3-.8 1-1.4 1.9-1.4H34c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-8.4 34.6c-1 4.1-3.8 7.8-7.5 7.8s-6.5-3.7-7.5-7.8L4.1 3.6C4 3.4 4 3.2 4 3Z" fill="currentColor"/></svg>
     <div class="wrap">
       <p class="eyebrow">Стоматология полного цикла</p>
-      <h1>Стоимость известна <em>до того</em>, как вы сядете в кресло</h1>
-      <p class="lead">Шесть направлений приёма: от пломбы до имплантации и элайнеров. Весь прайс — 105 позиций — открыт на сайте, с поиском по названию услуги.</p>
+      <h1>${B('Стоимость известна <em>до того</em>, как вы сядете в кресло', 'Главный заголовок клиники <em>в две строки</em>')}</h1>
+      <p class="lead">${B('Шесть направлений приёма: от пломбы до имплантации и элайнеров. Весь прайс — 105 позиций — открыт на сайте, с поиском по названию услуги.', 'Подзаголовок: чем занимается клиника и почему к вам стоит прийти. Два-три предложения.')}</p>
       <div class="cta">
         <a class="btn btn-primary" href="kontakty.html#zapis">Записаться на приём</a>
         <a class="btn btn-ghost" href="preyskurant.html">Смотреть прайс-лист</a>
@@ -149,7 +185,7 @@ function pageIndex() {
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Направления</p><h2>С чем к нам приходят</h2></div>
-        <p>У каждого направления отдельная страница: что делаем, как проходит лечение и сколько стоит.</p>
+        <p>${B('У каждого направления отдельная страница: что делаем, как проходит лечение и сколько стоит.', 'Пояснение к разделу — одно предложение.')}</p>
       </div>
       <div class="dirs">
         ${SERVICES.map(s => `<a class="dir" href="uslugi/${s.slug}.html">
@@ -302,7 +338,7 @@ function pageDoctors() {
       <div class="docs">
       ${slots}
       </div>
-      <p class="note" style="margin-top:20px">Данные врачей — заглушки макета. Заменяются на реальные фамилии, специальности, образование и стаж.</p>
+      <p class="note" style="margin-top:20px">${B('Данные врачей — заглушки макета. Заменяются на реальные фамилии, специальности, образование и стаж.', 'Пришлите фамилии, специальности, образование, стаж и фотографии врачей — расставлю по карточкам.')}</p>
     </div>
   </section>
 </main>` + dock('') + footer('') + scripts('');
@@ -316,8 +352,8 @@ function pageAbout() {
   <section class="article">
     <div class="wrap">
       <p class="eyebrow">О клинике</p>
-      <h1 class="page-h1">Клиника, где цену называют до лечения</h1>
-      <p class="lead">Vita — стоматология полного цикла. Терапия, хирургия и имплантация, протезирование, ортодонтия и детский приём ведутся в одном месте, поэтому сложный случай не приходится собирать по разным клиникам.</p>
+      <h1 class="page-h1">${B('Клиника, где цену называют до лечения', 'Заголовок страницы о клинике')}</h1>
+      <p class="lead">${B('Vita — стоматология полного цикла. Терапия, хирургия и имплантация, протезирование, ортодонтия и детский приём ведутся в одном месте, поэтому сложный случай не приходится собирать по разным клиникам.', 'Рассказ о клинике: сколько лет работаете, что за оборудование, чем гордитесь. Три-четыре предложения.')}</p>
 
       <h2 class="h-block">Как мы работаем</h2>
       <div class="items">
@@ -351,7 +387,7 @@ function pageContacts() {
     <div class="wrap">
       <div class="sec-head">
         <div><p class="eyebrow">Контакты</p><h2>Как нас найти</h2></div>
-        <p>Данные ниже — заглушки макета: подставьте телефон, адрес и график клиники.</p>
+        <p>${B('Данные ниже — заглушки макета: подставьте телефон, адрес и график клиники.', 'Пришлите телефон, адрес и график — подставлю.')}</p>
       </div>
       <div class="contacts">
         <div class="cc"><b>Телефон</b><p><a href="${CLINIC.phoneHref}">${CLINIC.phone}</a></p><small>Приём звонков с 9:00</small></div>
@@ -427,7 +463,8 @@ ${urls.map(u => `  <url><loc>${SITE}/${u}</loc></url>`).join('\n')}
 }
 
 // ——— запись файлов ———
-mkdirSync('uslugi', { recursive: true });
+mkdirSync(OUT + 'uslugi', { recursive: true });
+if (BLANK) cpSync('assets', 'demo/assets', { recursive: true });
 const out = {
   'index.html': pageIndex(),
   'uslugi/index.html': pageServices(),
@@ -440,5 +477,5 @@ const out = {
   'robots.txt': `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`,
 };
 for (const s of SERVICES) out[`uslugi/${s.slug}.html`] = pageService(s);
-for (const [path, data] of Object.entries(out)) writeFileSync(path, data, 'utf8');
-console.log(`Собрано страниц: ${Object.keys(out).length}`);
+for (const [path, data] of Object.entries(out)) writeFileSync(OUT + path, data, 'utf8');
+console.log(`Собрано страниц: ${Object.keys(out).length}${BLANK ? ' (пустой каркас в demo/)' : ''}`);

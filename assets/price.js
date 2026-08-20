@@ -1,6 +1,6 @@
 // Прайс-лист: вкладки разделов, поиск, аккордеон на телефоне.
 const PRICE = window.PRICE || [];
-const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const rub = n => (n ? n.toLocaleString('ru-RU') + ' ₽' : '— ₽');
 const esc = s => s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 const hl = (s, q) => {
   const t = esc(s);
@@ -42,7 +42,7 @@ function render() {
     html += `<details class="cat" id="cat-${c.id}"${open}>
       <summary>
         <span class="cat-name">${c.title}</span>
-        <span class="cat-meta">${count} ${plural(count)} · от ${rub(min)}</span>
+        <span class="cat-meta">${count} ${plural(count)}${min ? ' · от ' + rub(min) : ''}</span>
         <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
       </summary>` + groups.map(g => `
       <div class="grp">${g.title ? `<h4>${g.title}</h4>` : ''}

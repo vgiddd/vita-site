@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vgiddd.github.io/vita-site/demo/sitemap.xml
